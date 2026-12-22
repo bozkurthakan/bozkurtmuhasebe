@@ -34,7 +34,7 @@
   "founder":{"@type":"Person","name":"Hakan Bozkurt","jobTitle":"Serbest Muhasebeci Mali Müşavir"},
   "address":{"@type":"PostalAddress","streetAddress":"Vali Rahmi Bey Mah., Özmen Cad. No:88/107","addressLocality":"Buca","addressRegion":"İzmir","addressCountry":"TR"},
   "geo":{"@type":"GeoCoordinates","latitude":38.383917,"longitude":27.166020},
-  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"09:00","closes":"14:30"}],
   "areaServed":[{"@type":"City","name":"İzmir"},{"@type":"AdministrativeArea","name":"Buca"}],
   "hasMap":"https://www.google.com/maps/search/?api=1&query=%C3%96zmen%20Cad.%20No%3A88%2F107%2C%20Vali%20Rahmi%20Bey%20Mah.%2C%20Buca%2C%20%C4%B0zmir"
 }
@@ -270,7 +270,7 @@ img{max-width:100%}
 <div lang="tr">
 <div class="topline">
   <div class="wrap">
-    <span>Pazartesi – Cuma, 09.00 – 18.00</span>
+    <span>Pazartesi – Cuma, 09.00 – 18.30 · Cumartesi, 09.00 – 14.30</span>
     <span>Vali Rahmi Bey Mah., Özmen Cad. No:88/107, Buca / İzmir</span>
   </div>
 </div>
@@ -324,7 +324,7 @@ img{max-width:100%}
         </a>
         <div class="card">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-          <span class="txt"><span class="k">Çalışma saatleri <span class="status" id="status" hidden><i></i><span id="status-text"></span></span></span><span class="v">Pazartesi – Cuma, 09.00 – 18.00</span></span>
+          <span class="txt"><span class="k">Çalışma saatleri <span class="status" id="status" hidden><i></i><span id="status-text"></span></span></span><span class="v">Pazartesi – Cuma, 09.00 – 18.30 · Cumartesi, 09.00 – 14.30</span></span>
         </div>
       </div>
     </div>
@@ -570,7 +570,7 @@ img{max-width:100%}
         </a>
         <div class="cta-row">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-          <span><span class="k">Çalışma saatleri</span><span class="v">Pazartesi – Cuma, 09.00 – 18.00</span></span>
+          <span><span class="k">Çalışma saatleri</span><span class="v">Pazartesi – Cuma, 09.00 – 18.30 · Cumartesi, 09.00 – 14.30</span></span>
         </div>
       </div>
     </div>
@@ -614,7 +614,7 @@ img{max-width:100%}
         <li><a href="https://wa.me/905301254768" target="_blank" rel="noopener">WhatsApp: 0530 125 47 68</a></li>
         <li>info@bozkurtmuhasebe.com</li>
         <li class="f-dim">Vali Rahmi Bey Mah., Özmen Cad. No:88/107, Buca / İzmir</li>
-        <li class="f-dim">Pazartesi – Cuma, 09.00 – 18.00</li>
+        <li class="f-dim">Pazartesi – Cuma, 09.00 – 18.30 · Cumartesi, 09.00 – 14.30</li>
       </ul>
     </div>
   </div>
@@ -647,13 +647,14 @@ img{max-width:100%}
 
 </div>
 <script>
-// Çalışma saatine göre "Şu an açık / kapalı" (İzmir saati, Pzt–Cum 09.00–18.00)
+// Çalışma saatine göre "Şu an açık / kapalı" (İzmir saati, Pzt-Cum 09.00-18.30, Cmt 09.00-14.30)
 (function(){
   try{
     var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
     var g=function(t){return (p.find(function(x){return x.type===t})||{}).value};
     var m=parseInt(g('hour'),10)*60+parseInt(g('minute'),10);
-    var open=['Mon','Tue','Wed','Thu','Fri'].indexOf(g('weekday'))>-1 && m>=540 && m<1080;
+    var wd=g('weekday');
+    var open=(['Mon','Tue','Wed','Thu','Fri'].indexOf(wd)>-1 && m>=540 && m<1110) || (wd==='Sat' && m>=540 && m<870);
     var el=document.getElementById('status');
     el.classList.add(open?'open':'shut');
     document.getElementById('status-text').textContent=open?'Şu an açık':'Şu an kapalı';
